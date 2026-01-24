@@ -195,6 +195,43 @@
 <footer>
   <p>© 2026 Rudra Pratap Chauhan | SEO Executive</p>
 </footer>
+<script>
+  const USERNAME = "shashankaman";
+  const REQUIRED_TOPIC = "portfolio-project";
+
+  async function loadProjects() {
+    const res = await fetch(
+      `https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`,
+      { headers: { Accept: "application/vnd.github.mercy-preview+json" } }
+    );
+
+    const repos = await res.json();
+    const grid = document.getElementById("projectGrid");
+
+    const projects = repos.filter(repo =>
+      !repo.fork &&
+      repo.topics &&
+      repo.topics.includes(REQUIRED_TOPIC)
+    ).slice(0,10);
+
+    for (const repo of projects) {
+      const card = document.createElement("div");
+      card.className = "card project";
+      card.onclick = () => window.open(repo.html_url, "_blank");
+
+      card.innerHTML = `
+        <h3>${repo.name.replace(/-/g," ")}</h3>
+        <p style="color:var(--muted)">
+          ${repo.description || "Analytics / Dashboard Project"}
+        </p>
+      `;
+      grid.appendChild(card);
+    }
+  }
+
+  loadProjects();
+</script>
 
 </body>
 </html>
+
